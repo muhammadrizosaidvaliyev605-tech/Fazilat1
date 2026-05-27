@@ -1,12 +1,9 @@
-<!-- 
-
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Interactive Heart Particles</title>
+<title>💖 Premium Love Page</title>
 
 <style>
 *{
@@ -16,285 +13,179 @@
 }
 
 body{
+    height:100vh;
     overflow:hidden;
-    background:black;
+
+    background:
+    linear-gradient(rgba(0,0,0,0.5),rgba(0,0,0,0.5)),
+    url("background.jpg");
+
+    background-size:cover;
+    background-position:center;
+
+    font-family:Arial;
+    cursor:pointer;
 }
 
 canvas{
-    display:block;
+    position:absolute;
+    top:0;
+    left:0;
+}
+
+/* CENTER TEXT */
+.center{
+    position:absolute;
+    top:50%;
+    left:50%;
+    transform:translate(-50%,-50%);
+    text-align:center;
+    color:white;
+}
+
+h1{
+    font-size:50px;
+    text-shadow:0 0 20px #ff4d6d;
+    animation:beat 1s infinite;
+}
+
+@keyframes beat{
+    0%{transform:scale(1);}
+    50%{transform:scale(1.2);}
+    100%{transform:scale(1);}
+}
+
+p{
+    margin-top:10px;
+    font-size:20px;
+    opacity:0.9;
+}
+
+/* LETTER */
+.letter{
+    position:absolute;
+    bottom:20px;
+    left:50%;
+    transform:translateX(-50%);
+    background:rgba(255,255,255,0.1);
+    padding:15px 20px;
+    border-radius:15px;
+    color:white;
+    backdrop-filter:blur(10px);
+    max-width:300px;
+    text-align:center;
 }
 </style>
 </head>
+
 <body>
 
 <canvas id="canvas"></canvas>
 
+<div class="center">
+    <h1 id="name">Fazilat 💖</h1>
+    <p>Sen mening eng chiroyli tasodifimsan</p>
+</div>
+
+<div class="letter">
+💌 Men seni har kuni ko‘proq yaxshi ko‘raman...
+</div>
+
+<!-- MUSIC (optional) -->
+<audio id="music" autoplay loop>
+    <source src="music.mp3" type="audio/mp3">
+</audio>
+
 <script>
+
 const canvas = document.getElementById("canvas");
 const ctx = canvas.getContext("2d");
 
-function resize(){
-    canvas.width = window.innerWidth;
-    canvas.height = window.innerHeight;
-}
-resize();
+canvas.width = innerWidth;
+canvas.height = innerHeight;
 
-window.addEventListener("resize", resize);
-
-const particles = [];
-const mouse = {
-    x: -1000,
-    y: -1000
-};
-
-window.addEventListener("mousemove", e=>{
-    mouse.x = e.clientX;
-    mouse.y = e.clientY;
+window.addEventListener("resize",()=>{
+    canvas.width = innerWidth;
+    canvas.height = innerHeight;
 });
 
-window.addEventListener("mouseleave", ()=>{
-    mouse.x = -1000;
-    mouse.y = -1000;
+const mouse = {x:-999,y:-999};
+
+window.addEventListener("mousemove",(e)=>{
+    mouse.x = e.x;
+    mouse.y = e.y;
 });
 
 function heart(t){
     return {
-        x: 16 * Math.pow(Math.sin(t), 3),
-        y: -(13 * Math.cos(t)
-            - 5 * Math.cos(2*t)
-            - 2 * Math.cos(3*t)
-            - Math.cos(4*t))
-    };
-}
-
-for(let i=0;i<5000;i++){
-
-    const t = Math.random() * Math.PI * 2;
-    const p = heart(t);
-
-    const baseX = p.x * 18;
-    const baseY = p.y * 18;
-
-    particles.push({
-        baseX,
-        baseY,
-
-        x: baseX,
-        y: baseY,
-
-        vx: 0,
-        vy: 0,
-
-        size: Math.random()*2 + 0.5,
-        alpha: Math.random()
-    });
-}
-
-function animate(){
-
-    ctx.fillStyle = "rgba(0,0,0,0.15)";
-    ctx.fillRect(0,0,canvas.width,canvas.height);
-
-    const pulse = 1 + Math.sin(Date.now()*0.003)*0.12;
-
-    const centerX = canvas.width/2;
-    const centerY = canvas.height/2;
-
-    particles.forEach(p=>{
-
-        const targetX = centerX + p.baseX * pulse;
-        const targetY = centerY + p.baseY * pulse;
-
-        const dxMouse = (p.x + centerX) - mouse.x;
-        const dyMouse = (p.y + centerY) - mouse.y;
-
-        const dist = Math.sqrt(dxMouse*dxMouse + dyMouse*dyMouse);
-
-        if(dist < 120){
-
-            const force = (120 - dist)/120;
-
-            p.vx += (dxMouse/dist) * force * 3;
-            p.vy += (dyMouse/dist) * force * 3;
-        }
-
-        p.vx += (targetX - p.x)/200;
-        p.vy += (targetY - p.y)/200;
-
-        p.vx *= 0.92;
-        p.vy *= 0.92;
-
-        p.x += p.vx;
-        p.y += p.vy;
-
-        p.alpha += (Math.random()-0.5)*0.05;
-
-        if(p.alpha < 0.2) p.alpha = 0.2;
-        if(p.alpha > 1) p.alpha = 1;
-
-        ctx.beginPath();
-
-        ctx.fillStyle =
-            `rgba(255,140,180,${p.alpha})`;
-
-        ctx.arc(
-            p.x,
-            p.y,
-            p.size,
-            0,
-            Math.PI*2
-        );
-
-        ctx.fill();
-    });
-
-    requestAnimationFrame(animate);
-}
-
-animate();
-</script>
-
-</body>
-</html> -->
-
-
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Heart With Name</title>
-
-<style>
-*{
-    margin:0;
-    padding:0;
-    box-sizing:border-box;
-}
-
-body{
-    overflow:hidden;
-    background:#000;
-}
-
-canvas{
-    display:block;
-}
-</style>
-</head>
-<body>
-
-<canvas id="canvas"></canvas>
-
-<script>
-
-const NAME = "Fazilat";
-
-const canvas = document.getElementById("canvas");
-const ctx = canvas.getContext("2d");
-
-function resize(){
-    canvas.width = window.innerWidth;
-    canvas.height = window.innerHeight;
-}
-resize();
-
-window.addEventListener("resize", resize);
-
-const mouse = {
-    x:-9999,
-    y:-9999
-};
-
-window.addEventListener("mousemove",(e)=>{
-    mouse.x=e.clientX;
-    mouse.y=e.clientY;
-});
-
-window.addEventListener("mouseleave",()=>{
-    mouse.x=-9999;
-    mouse.y=-9999;
-});
-
-function heart(t){
-    return{
         x:16*Math.pow(Math.sin(t),3),
-        y:-(13*Math.cos(t)
-            -5*Math.cos(2*t)
-            -2*Math.cos(3*t)
-            -Math.cos(4*t))
+        y:-(13*Math.cos(t)-5*Math.cos(2*t)-2*Math.cos(3*t)-Math.cos(4*t))
     };
 }
 
 const particles=[];
 
-for(let i=0;i<6000;i++){
-
-    const t=Math.random()*Math.PI*2;
-    const p=heart(t);
-
-    const bx=p.x*18;
-    const by=p.y*18;
+for(let i=0;i<5000;i++){
+    let t=Math.random()*Math.PI*2;
+    let p=heart(t);
 
     particles.push({
-
-        bx,
-        by,
-
+        bx:p.x*18,
+        by:p.y*18,
         x:0,
         y:0,
-
         vx:0,
         vy:0,
-
-        size:Math.random()*2+0.5,
+        size:Math.random()*2,
         alpha:Math.random()
-
     });
 }
+
+/* CLICK HEART BURST */
+const clicks=[];
+
+window.addEventListener("click",(e)=>{
+    for(let i=0;i<20;i++){
+        clicks.push({
+            x:e.x,
+            y:e.y,
+            vx:(Math.random()-0.5)*8,
+            vy:(Math.random()-0.5)*8,
+            life:100
+        });
+    }
+});
 
 function animate(){
 
     requestAnimationFrame(animate);
 
-    ctx.fillStyle="rgba(0,0,0,0.18)";
+    ctx.fillStyle="rgba(0,0,0,0.15)";
     ctx.fillRect(0,0,canvas.width,canvas.height);
 
-    const cx=canvas.width/2;
-    const cy=canvas.height/2;
+    let cx=canvas.width/2;
+    let cy=canvas.height/2;
 
-    const pulse=
-        1+
-        Math.sin(Date.now()*0.003)*0.15;
+    let pulse=1+Math.sin(Date.now()*0.003)*0.1;
 
+    /* HEART PARTICLES */
     particles.forEach(p=>{
 
-        const tx=cx+p.bx*pulse;
-        const ty=cy+p.by*pulse;
+        let tx=cx+p.bx*pulse;
+        let ty=cy+p.by*pulse;
 
-        const dx=tx-p.x;
-        const dy=ty-p.y;
+        p.vx+=(tx-p.x)*0.01;
+        p.vy+=(ty-p.y)*0.01;
 
-        p.vx+=dx*0.01;
-        p.vy+=dy*0.01;
+        let dx=p.x-mouse.x;
+        let dy=p.y-mouse.y;
 
-        const mdx=p.x-mouse.x;
-        const mdy=p.y-mouse.y;
-
-        const dist=Math.sqrt(
-            mdx*mdx+mdy*mdy
-        );
+        let dist=Math.sqrt(dx*dx+dy*dy);
 
         if(dist<120){
-
-            const force=
-            (120-dist)/120;
-
-            p.vx+=
-            (mdx/dist)*force*2;
-
-            p.vy+=
-            (mdy/dist)*force*2;
+            let f=(120-dist)/120;
+            p.vx+=(dx/dist)*f*2;
+            p.vy+=(dy/dist)*f*2;
         }
 
         p.vx*=0.95;
@@ -304,42 +195,24 @@ function animate(){
         p.y+=p.vy;
 
         ctx.beginPath();
-
-        ctx.fillStyle=
-        `rgba(255,150,190,${
-            p.alpha
-        })`;
-
-        ctx.arc(
-            p.x,
-            p.y,
-            p.size,
-            0,
-            Math.PI*2
-        );
-
+        ctx.fillStyle=`rgba(255,120,180,${p.alpha})`;
+        ctx.arc(p.x,p.y,p.size,0,Math.PI*2);
         ctx.fill();
     });
 
-    ctx.save();
+    /* CLICK PARTICLES */
+    clicks.forEach((c,i)=>{
+        c.x+=c.vx;
+        c.y+=c.vy;
+        c.life--;
 
-    ctx.textAlign="center";
-    ctx.textBaseline="middle";
+        ctx.beginPath();
+        ctx.fillStyle="pink";
+        ctx.arc(c.x,c.y,3,0,Math.PI*2);
+        ctx.fill();
 
-    ctx.font=`bold ${40*pulse}px Arial`;
-
-    ctx.shadowBlur=25;
-    ctx.shadowColor="#ff99cc";
-
-    ctx.fillStyle="white";
-
-    ctx.fillText(
-        NAME,
-        cx,
-        cy
-    );
-
-    ctx.restore();
+        if(c.life<=0) clicks.splice(i,1);
+    });
 
 }
 
